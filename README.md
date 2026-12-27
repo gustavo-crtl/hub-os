@@ -18,10 +18,12 @@ You need Python 3.10 or newer. From a copy of this repository:
 
 ```bash
 pip install .
-hub-os init my-hub
+hub-os init
 ```
 
-Then fill in "About me" in `my-hub/AGENTS.md`, open your AI **in that folder** and ask:
+It asks for your first and last name and creates the folder with your initials: Ana Souza gets `Hub OS(AS)`. To choose the folder yourself, run `hub-os init my-hub`.
+
+Then fill in the rest of "About me" in `AGENTS.md`, open your AI **in that folder** and ask:
 
 - "capture this idea: ..."
 - "triage my inbox"
@@ -31,7 +33,7 @@ Then fill in "About me" in `my-hub/AGENTS.md`, open your AI **in that folder** a
 ## What you get
 
 ```text
-my-hub/
+Hub OS(AS)/
 ├── AGENTS.md            the only instruction file
 ├── CLAUDE.md            one line that imports AGENTS.md
 ├── README.md            folder tree
@@ -61,6 +63,7 @@ hub-os task list --path my-hub
 ```
 
 - `init` never overwrites a file. Files that already exist are kept and listed.
+- `--name "Ana Souza"` answers the name question in advance. The name only goes into your own files: `AGENTS.md` and the title of `README.md`. Without a terminal, as when an AI runs the command, `init` does not ask.
 - `--lang` accepts `en` (default) and `pt`.
 - `--ai` accepts `claude`, `codex`, `antigravity`, `copilot` and `grok`. The default is all of them.
 - `--copilot-ide` also writes `.github/copilot-instructions.md`, a copy of `AGENTS.md`. Copilot Chat in Visual Studio, JetBrains, Eclipse and Xcode needs it.

@@ -21,6 +21,7 @@ class Language:
     stages: tuple[str, ...]
     task_fields: tuple[str, str, str]  # project key, date key, fixed-date mark
     notes_section: str
+    name_field: str  # line of AGENTS.md that takes the name of the owner
 
 
 LANGUAGES = {
@@ -31,6 +32,7 @@ LANGUAGES = {
         stages=("Entrada", "Planejada", "Fazendo", "Feita"),
         task_fields=("projeto", "quando", "prazo fixo"),
         notes_section="Notas",
+        name_field="- Nome:",
     ),
     "en": Language(
         folders=("00-inbox", "01-projects", "02-areas", "03-resources", "04-archive"),
@@ -39,6 +41,7 @@ LANGUAGES = {
         stages=("Inbox", "Planned", "Doing", "Done"),
         task_fields=("project", "when", "fixed date"),
         notes_section="Notes",
+        name_field="- Name:",
     ),
 }
 

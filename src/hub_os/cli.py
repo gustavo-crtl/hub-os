@@ -10,12 +10,15 @@ from hub_os import __version__
 from hub_os.doctor import check_workspace
 from hub_os.inbox import Inbox, InboxError
 from hub_os.init import InitError, create_workspace
-from hub_os.layout import LANGUAGES, SKILL_DIRS, Config, ConfigError
+from hub_os.layout import CONFIG_NAME, LANGUAGES, SKILL_DIRS, Config, ConfigError
 from hub_os.notes import NoteError, Notes
+from hub_os.owner import clean_name, hub_name
 from hub_os.tasks import TaskError, TaskFile
 
 TEXT = {
     "en": {
+        "ask_name": "What is your first and last name? It names your hub, like Hub OS(AS) for Ana Souza. Enter skips: ",
+        "need_path": "give a folder or your name, such as: hub-os init --name \"Ana Souza\"",
         "created": "Created {count} files in {root}",
         "unchanged": "{count} files were already there and up to date",
         "kept": "Kept as they were, because they already existed with other content:",
@@ -35,6 +38,8 @@ TEXT = {
         "warning": "warning",
     },
     "pt": {
+        "ask_name": "Qual é o seu nome e sobrenome? Ele dá nome ao hub, como Hub OS(AS) para Ana Souza. Enter pula: ",
+        "need_path": "informe uma pasta ou o seu nome, por exemplo: hub-os init --name \"Ana Souza\"",
         "created": "{count} arquivos criados em {root}",
         "unchanged": "{count} arquivos já existiam e estão em dia",
         "kept": "Mantidos como estavam, porque já existiam com outro conteúdo:",
@@ -72,7 +77,10 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="create a workspace (never overwrites files)")
-    init.add_argument("path", type=Path, help="workspace folder")
+    init.add_argument(
+        "path", type=Path, nargs="?", help="workspace folder (default: named after you, such as 'Hub OS(AS)')"
+    )
+    init.add_argument("--name", metavar="NAME", help="your first and last name (default: ask, in a terminal)")
     init.add_argument("--lang", choices=sorted(LANGUAGES), default="en", help="language of files and skills (default: en)")
     init.add_argument(
         "--ai",
@@ -125,11 +133,31 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def run_init(args: argparse.Namespace) -> int:
-    root = args.path.expanduser().absolute()
-    text = TEXT[args.lang]
+def read_owner(args: argparse.Namespace) -> str:
+    """Return the name given with --name, or ask for it when a person is at the terminal."""
+    if args.name is not None:
+        return clean_name(args.name)
+    already_created = args.path is not None and (args.path.expanduser() / CONFIG_NAME).exists()
+    # An AI or a script cannot answer, and the files of an existing workspace would not change.
+    if already_created or not sys.stdin.isatty():
+        return ""
     try:
-        result = create_workspace(root, Config(args.lang, args.ai, args.copilot_ide))
+        return clean_name(input(TEXT[args.lang]["ask_name"]))
+    except EOFError:
+        # On Windows, an empty input (NUL) also passes as a terminal.
+        print()
+        return ""
+
+
+def run_init(args: argparse.Namespace) -> int:
+    text = TEXT[args.lang]
+    owner = read_owner(args)
+    if args.path is None and not owner:
+        print(f"hub-os: {text['need_path']}", file=sys.stderr)
+        return 1
+    root = (args.path or Path(hub_name(owner))).expanduser().absolute()
+    try:
+        result = create_workspace(root, Config(args.lang, args.ai, args.copilot_ide), owner)
     except (InitError, OSError) as error:
         print(f"hub-os: {error}", file=sys.stderr)
         return 1

@@ -18,10 +18,12 @@ Você precisa do Python 3.10 ou mais novo. A partir de uma cópia deste reposit�
 
 ```bash
 pip install .
-hub-os init meu-hub --lang pt
+hub-os init --lang pt
 ```
 
-Depois, preencha "Sobre mim" em `meu-hub/AGENTS.md`, abra a sua IA **nessa pasta** e peça:
+Ele pergunta o seu nome e sobrenome e cria a pasta com as suas iniciais: Ana Souza recebe `Hub OS(AS)`. Para escolher a pasta, rode `hub-os init meu-hub --lang pt`.
+
+Depois, preencha o resto de "Sobre mim" no `AGENTS.md`, abra a sua IA **nessa pasta** e peça:
 
 - "capture esta ideia: ..."
 - "faça a triagem da inbox"
@@ -31,7 +33,7 @@ Depois, preencha "Sobre mim" em `meu-hub/AGENTS.md`, abra a sua IA **nessa pasta
 ## O que vem no kit
 
 ```text
-meu-hub/
+Hub OS(AS)/
 ├── AGENTS.md            o único arquivo de instruções
 ├── CLAUDE.md            uma linha que importa o AGENTS.md
 ├── README.md            árvore de pastas
@@ -61,6 +63,7 @@ hub-os task list --path meu-hub
 ```
 
 - O `init` nunca sobrescreve um arquivo. Os que já existem são mantidos e listados.
+- `--name "Ana Souza"` responde à pergunta do nome antes. O nome só vai para os seus arquivos: o `AGENTS.md` e o título do `README.md`. Sem um terminal, como quando uma IA roda o comando, o `init` não pergunta.
 - `--lang` aceita `en` (padrão) e `pt`.
 - `--ai` aceita `claude`, `codex`, `antigravity`, `copilot` e `grok`. O padrão são todas.
 - `--copilot-ide` também cria o `.github/copilot-instructions.md`, uma cópia do `AGENTS.md`. O chat do Copilot no Visual Studio, no JetBrains, no Eclipse e no Xcode precisa dele.
