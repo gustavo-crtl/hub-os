@@ -12,6 +12,10 @@ O Hub OS é um kit pronto para instalar que põe a sua IA para operar a sua sema
 
 > Situação: v0.1.0, em desenvolvimento. Ainda não está no PyPI.
 
+## Como funciona
+
+<img src="docs/flowchart.pt-BR.png" width="640" alt="Fluxograma do Hub OS: você pede com as suas palavras, a IA escolhe uma das 4 skills, e a triagem, o planejamento e a revisão só mudam algo depois da sua confirmação. O que foi aprovado vira tarefa, projeto, área, referência ou arquivo, e a revisão semanal recomeça o ciclo.">
+
 ## Instalação
 
 Você precisa do Python 3.10 ou mais novo. A partir de uma cópia deste repositório:

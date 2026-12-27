@@ -12,6 +12,10 @@ Hub OS is a ready-to-install kit that turns your AI into the operator of your we
 
 > Status: v0.1.0, in development. Not published on PyPI yet.
 
+## How it works
+
+<img src="docs/flowchart.png" width="640" alt="Hub OS flowchart: you ask in your own words, the AI picks one of the 4 skills, and triage, planning and review only change something after you confirm. Approved items become a task, project, area, resource or archive, and the weekly review restarts the cycle.">
+
 ## Install
 
 You need Python 3.10 or newer. From a copy of this repository:
