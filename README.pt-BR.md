@@ -1,0 +1,111 @@
+# Hub OS
+
+**Sua semana organizada pela IA, em pastas e no Notion.**
+
+[English](README.md)
+
+![Claude Code fazendo a revisão semanal do Hub OS: 2 tarefas atrasadas, um projeto parado, a inbox e 3 prioridades para a semana](docs/demo.gif)
+
+*Revisão semanal no Claude Code, em inglês, no exemplo fictício com as datas ajustadas para o dia da gravação. A espera está acelerada 2x.*
+
+O Hub OS é um kit pronto para instalar que põe a sua IA para operar a sua semana. Ele cria uma estrutura simples de pastas, um único arquivo de instruções (`AGENTS.md`) e um conjunto de skills. Com eles, a IA captura ideias, faz a triagem da inbox, planeja projetos e faz a revisão semanal: tarefas atrasadas, projetos parados e itens soltos. O Notion é opcional e guarda as suas tarefas e projetos.
+
+> Situação: v0.1.0, em desenvolvimento. Ainda não está no PyPI.
+
+## Instalação
+
+Você precisa do Python 3.10 ou mais novo. A partir de uma cópia deste repositório:
+
+```bash
+pip install .
+hub-os init meu-hub --lang pt
+```
+
+Depois, preencha "Sobre mim" em `meu-hub/AGENTS.md`, abra a sua IA **nessa pasta** e peça:
+
+- "capture esta ideia: ..."
+- "faça a triagem da inbox"
+- "planeje este projeto: ..."
+- "faça a revisão semanal"
+
+## O que vem no kit
+
+```text
+meu-hub/
+├── AGENTS.md            o único arquivo de instruções
+├── CLAUDE.md            uma linha que importa o AGENTS.md
+├── README.md            árvore de pastas
+├── tarefas.md           tarefas, com o Notion desligado
+├── 00-inbox/            itens novos
+├── 01-projetos/         trabalhos com começo e fim
+├── 02-areas/            assuntos contínuos
+├── 03-referencias/      material de consulta
+├── 04-arquivo/          itens concluídos
+├── .agents/skills/      as 4 skills
+└── .claude/skills/      as mesmas 4 skills, para o Claude Code
+```
+
+| Skill | O que faz |
+|---|---|
+| `capturar-ideia` | Guarda uma ideia solta na inbox, sem perguntas |
+| `triagem-inbox` | Sugere o destino de cada item da inbox e de cada tarefa sem decisão e aplica depois da sua confirmação |
+| `planejar-projeto` | Transforma um objetivo em projeto com etapas e tarefas da semana |
+| `revisao-semanal` | Mostra tarefas atrasadas e projetos parados e sugere 3 prioridades |
+
+## Comandos
+
+```bash
+hub-os init meu-hub --lang pt --ai claude,codex
+hub-os doctor meu-hub
+hub-os task list --path meu-hub
+```
+
+- O `init` nunca sobrescreve um arquivo. Os que já existem são mantidos e listados.
+- `--lang` aceita `en` (padrão) e `pt`.
+- `--ai` aceita `claude`, `codex`, `antigravity`, `copilot` e `grok`. O padrão são todas.
+- `--copilot-ide` também cria o `.github/copilot-instructions.md`, uma cópia do `AGENTS.md`. O chat do Copilot no Visual Studio, no JetBrains, no Eclipse e no Xcode precisa dele.
+- O `doctor` só lê. Ele confere pastas, instruções, skills e a árvore de pastas, e termina com código 1 se achar um erro.
+- O `task` muda uma tarefa por vez em `tarefas.md`: `add` cria, `plan` põe a data e `discard` remove. As skills usam esse comando para a IA não precisar editar o arquivo à mão.
+- O `inbox` tira um arquivo por vez de `00-inbox/`: `list` mostra os itens e `move` leva um deles para outra pasta. Ele nunca sobrescreve e não mexe no `README.md`.
+- O `note add` acrescenta linhas a um arquivo de projeto, área ou referência, ou cria uma nota nova. Ele não altera o que já está escrito.
+- Deixe o `hub-os` disponível no terminal em que a IA roda.
+
+## Ferramentas de IA
+
+| Ferramenta | Instruções | Skills |
+|---|---|---|
+| Claude Code | `CLAUDE.md`, que importa o `AGENTS.md` | `.claude/skills/` |
+| Codex | `AGENTS.md` | `.agents/skills/` |
+| Antigravity CLI | `AGENTS.md` | `.agents/skills/` |
+| GitHub Copilot | `AGENTS.md` | `.agents/skills/` |
+| Grok Build (antigo Cursor) | `AGENTS.md` | `.claude/skills/` |
+
+A tabela vem da documentação de cada ferramenta, lida em 2026-12-23. As skills foram testadas no Claude Code e no GitHub Copilot CLI, no Windows. No Codex CLI, captura, planejamento e revisão funcionaram, e a triagem saiu completa em 19 de 20 testes. Confira o resultado da triagem em qualquer ferramenta: às vezes, uma tarefa fica para trás na Entrada. As outras ferramentas ainda não foram testadas.
+
+## Notion
+
+O Notion vem desligado. Para guardar as tarefas e os projetos lá, siga o [guia do Notion](notion/README.pt-BR.md).
+
+## O que ele não é
+
+- Não é um app de notas nem um plugin do Obsidian.
+- Não é uma memória nem uma wiki de conhecimento. O foco é executar.
+- Não tem servidor nem telemetria. Os arquivos ficam nas suas pastas. A IA que você usa os lê segundo os termos dela.
+
+## Exemplo
+
+[`examples/workspace-demo`](examples/workspace-demo) é um workspace em inglês com dados fictícios. Abra a sua IA lá e peça: "Run my weekly review. Today is 2027-01-15."
+
+## Desenvolvimento
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"   # Windows
+.venv/Scripts/python -m pytest
+```
+
+No macOS e no Linux, use `.venv/bin/python`.
+
+## Licença
+
+[MIT](LICENSE). Notion, Claude, Codex, Antigravity, GitHub Copilot, Grok e Cursor são marcas dos seus donos. Este projeto não tem ligação com elas.

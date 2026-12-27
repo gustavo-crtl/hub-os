@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "lang": "en",
+  "ai": [
+    "claude",
+    "codex",
+    "antigravity",
+    "copilot",
+    "grok"
+  ],
+  "copilot_ide": false
+}
