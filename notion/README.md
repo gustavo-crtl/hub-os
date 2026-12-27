@@ -4,7 +4,7 @@
 
 With this setup, your AI reads and writes tasks and projects in Notion. The folders keep only files and long texts.
 
-> A public template to duplicate is planned. Until then, create the two databases below.
+> Want a head start? Duplicate the [free Hub OS template](https://silent-numeric-5d1.notion.site/Hub-OS-4433b74b380981ea8331d08b4cd37b90): it already has the Tasks and Projects databases. Or create the two databases below.
 
 ## 1. Create the databases
 

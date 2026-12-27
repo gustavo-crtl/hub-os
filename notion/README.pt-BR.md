@@ -4,7 +4,7 @@
 
 Com esta configuração, a sua IA lê e grava as tarefas e os projetos no Notion. As pastas guardam só arquivos e textos longos.
 
-> Um template público para duplicar está planejado. Até lá, crie os dois bancos abaixo.
+> Quer começar com tudo pronto? Duplique o [template gratuito do Hub OS](https://silent-numeric-5d1.notion.site/Hub-OS-4423b74b380981d4b1e9e68375e3fc21): ele já traz os bancos Tarefas e Projetos. Ou crie os dois bancos abaixo.
 
 ## 1. Crie os bancos
 
