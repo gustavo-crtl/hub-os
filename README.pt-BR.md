@@ -87,7 +87,7 @@ hub-os task list --path meu-hub
 | GitHub Copilot | `AGENTS.md` | `.agents/skills/` |
 | Grok Build (antigo Cursor) | `AGENTS.md` | `.claude/skills/` |
 
-A tabela vem da documentação de cada ferramenta, lida em 2026-12-23. As skills foram testadas no Claude Code e no GitHub Copilot CLI, no Windows. No Codex CLI, captura, planejamento e revisão funcionaram, e a triagem saiu completa em 19 de 20 testes. Confira o resultado da triagem em qualquer ferramenta: às vezes, uma tarefa fica para trás na Entrada. As outras ferramentas ainda não foram testadas.
+A tabela vem da documentação de cada ferramenta, lida em 2026-12-23. As skills foram testadas no Windows, no Claude Code, no GitHub Copilot CLI e no Codex CLI. No Copilot CLI, captura e revisão funcionaram, o planejamento foi testado só até a proposta, e o último teste de triagem deixou uma tarefa na Entrada, sem a data. No Codex CLI, captura, planejamento e revisão funcionaram, e a triagem saiu completa em 19 de 20 testes. Confira o resultado da triagem em qualquer ferramenta: às vezes, uma tarefa fica para trás na Entrada. As outras ferramentas ainda não foram testadas.
 
 ## Notion
 

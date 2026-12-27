@@ -87,7 +87,7 @@ hub-os task list --path my-hub
 | GitHub Copilot | `AGENTS.md` | `.agents/skills/` |
 | Grok Build (formerly Cursor) | `AGENTS.md` | `.claude/skills/` |
 
-This table comes from each tool's documentation, read on 2026-12-23. The skills were tested in Claude Code and GitHub Copilot CLI, on Windows. In Codex CLI, capture, planning and review worked, and triage was complete in 19 of 20 tests. Check the triage result in any tool: sometimes a task is left behind in Inbox. The other tools have not been tested yet.
+This table comes from each tool's documentation, read on 2026-12-23. The skills were tested on Windows, in Claude Code, GitHub Copilot CLI and Codex CLI. In Copilot CLI, capture and review worked, planning was tested only up to the proposal, and the latest triage test left one task in Inbox, without its date. In Codex CLI, capture, planning and review worked, and triage was complete in 19 of 20 tests. Check the triage result in any tool: sometimes a task is left behind in Inbox. The other tools have not been tested yet.
 
 ## Notion
 
