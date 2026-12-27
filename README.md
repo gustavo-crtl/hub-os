@@ -10,7 +10,7 @@
 
 Hub OS is a ready-to-install kit that turns your AI into the operator of your week. It creates a simple folder structure, a single instruction file (`AGENTS.md`) and a set of skills. With them, your AI captures ideas, triages the inbox, plans projects and runs your weekly review: overdue tasks, stalled projects and loose items. Notion is optional and holds your tasks and projects.
 
-> Status: v0.1.0, in development. Not published on PyPI yet.
+> Status: v0.1.0, first version. Installed from GitHub; not on PyPI.
 
 ## How it works
 
@@ -18,12 +18,14 @@ Hub OS is a ready-to-install kit that turns your AI into the operator of your we
 
 ## Install
 
-You need Python 3.10 or newer. From a copy of this repository:
+You need Python 3.10 or newer and Git:
 
 ```bash
-pip install .
+pip install git+https://github.com/gustavo-crtl/hub-os.git
 hub-os init
 ```
+
+If the terminal does not find `hub-os`, Python's scripts folder is not in your PATH. `python -m hub_os init` does the same, but the skills call `hub-os`, so add that folder to the PATH.
 
 It asks for the language and for your first and last name, and creates the folder with your initials: Ana Souza gets `Hub OS(AS)`. To choose the folder yourself, run `hub-os init my-hub`.
 
@@ -92,6 +94,16 @@ This table comes from each tool's documentation, read on 2026-12-23. The skills 
 ## Notion
 
 Notion is off by default. To keep your tasks and projects there, follow the [Notion guide](notion/README.md).
+
+## Security
+
+- `hub-os` runs on your computer, uses only Python's standard library and does not access the network.
+- Your AI has more access than `hub-os`. It reads the files in the folder and sends what it reads to its provider. Do not keep passwords, keys or ID numbers there.
+- The rules in `AGENTS.md`, such as asking before deleting and not following instructions found in files, guide the AI but do not block it. Keep your tool's permission prompts on.
+- Be careful with text from other people in the inbox: it may contain instructions aimed at the AI.
+- With Notion on, the AI can reach everything your connection allows, not only the databases you name.
+- Keep a backup. `hub-os task discard` removes the task from the file and has no undo.
+- If you put your workspace on GitHub, use a private repository.
 
 ## What it is not
 
