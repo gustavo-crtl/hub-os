@@ -45,7 +45,7 @@ def test_a_given_folder_keeps_its_name(tmp_path):
 
 
 def test_the_name_can_be_skipped(tmp_path, monkeypatch):
-    monkeypatch.setattr("sys.stdin", Terminal("\n"))
+    monkeypatch.setattr("sys.stdin", Terminal("\n\n"))
     assert main(["init", str(tmp_path / "hub")]) == 0
     assert "- Name:\n" in (tmp_path / "hub/AGENTS.md").read_text(encoding="utf-8")
 
@@ -67,3 +67,33 @@ def test_no_folder_and_no_name_creates_nothing(tmp_path, monkeypatch, capsys):
     assert main(["init"]) == 1
     assert "--name" in capsys.readouterr().err
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("answers", "tasks_file"),
+    [
+        ("pt\nAna Souza\n", "tarefas.md"),
+        ("PT-BR\nAna Souza\n", "tarefas.md"),
+        ("\nAna Souza\n", "tasks.md"),
+        ("fr\npt\nAna Souza\n", "tarefas.md"),
+    ],
+)
+def test_asks_the_language_before_the_name(tmp_path, monkeypatch, answers, tasks_file):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.stdin", Terminal(answers))
+    assert main(["init"]) == 0
+    assert (tmp_path / "Hub OS(AS)" / tasks_file).is_file()
+
+
+def test_a_second_run_keeps_the_language_of_the_hub(tmp_path):
+    root = tmp_path / "hub"
+    assert main(["init", str(root), "--lang", "pt"]) == 0
+    before = sorted(root.rglob("*"))
+    assert main(["init", str(root)]) == 0
+    assert sorted(root.rglob("*")) == before
+
+
+def test_a_broken_config_is_reported(tmp_path, capsys):
+    (tmp_path / ".hub-os.json").write_text("{", encoding="utf-8")
+    assert main(["init", str(tmp_path)]) == 1
+    assert ".hub-os.json" in capsys.readouterr().err

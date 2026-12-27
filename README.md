@@ -21,7 +21,7 @@ pip install .
 hub-os init
 ```
 
-It asks for your first and last name and creates the folder with your initials: Ana Souza gets `Hub OS(AS)`. To choose the folder yourself, run `hub-os init my-hub`.
+It asks for the language and for your first and last name, and creates the folder with your initials: Ana Souza gets `Hub OS(AS)`. To choose the folder yourself, run `hub-os init my-hub`.
 
 Then fill in the rest of "About me" in `AGENTS.md`, open your AI **in that folder** and ask:
 
@@ -64,7 +64,7 @@ hub-os task list --path my-hub
 
 - `init` never overwrites a file. Files that already exist are kept and listed.
 - `--name "Ana Souza"` answers the name question in advance. The name only goes into your own files: `AGENTS.md` and the title of `README.md`. Without a terminal, as when an AI runs the command, `init` does not ask.
-- `--lang` accepts `en` (default) and `pt`.
+- `--lang` accepts `en` and `pt` and skips the language question. Without a terminal, the default is `en`; in an existing hub, its own language.
 - `--ai` accepts `claude`, `codex`, `antigravity`, `copilot` and `grok`. The default is all of them.
 - `--copilot-ide` also writes `.github/copilot-instructions.md`, a copy of `AGENTS.md`. Copilot Chat in Visual Studio, JetBrains, Eclipse and Xcode needs it.
 - `doctor` only reads. It checks folders, instruction files, skills and the folder tree, and exits with 1 if it finds an error.

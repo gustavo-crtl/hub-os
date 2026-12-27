@@ -10,7 +10,7 @@ from hub_os import __version__
 from hub_os.doctor import check_workspace
 from hub_os.inbox import Inbox, InboxError
 from hub_os.init import InitError, create_workspace
-from hub_os.layout import CONFIG_NAME, LANGUAGES, SKILL_DIRS, Config, ConfigError
+from hub_os.layout import CONFIG_NAME, LANGUAGES, SKILL_DIRS, Config, ConfigError, load_config
 from hub_os.notes import NoteError, Notes
 from hub_os.owner import clean_name, hub_name
 from hub_os.tasks import TaskError, TaskFile
@@ -60,6 +60,10 @@ TEXT = {
     },
 }
 
+DEFAULT_LANG = "en"
+# In both languages, because it is asked before the language is known.
+ASK_LANG = "Language / Idioma (en/pt) [en]: "
+
 
 def parse_ai(value: str) -> tuple[str, ...]:
     names = tuple(dict.fromkeys(part.strip().lower() for part in value.split(",") if part.strip()))
@@ -81,7 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
         "path", type=Path, nargs="?", help="workspace folder (default: named after you, such as 'Hub OS(AS)')"
     )
     init.add_argument("--name", metavar="NAME", help="your first and last name (default: ask, in a terminal)")
-    init.add_argument("--lang", choices=sorted(LANGUAGES), default="en", help="language of files and skills (default: en)")
+    init.add_argument("--lang", choices=sorted(LANGUAGES), help="language of files and skills (default: ask, in a terminal; otherwise en)")
     init.add_argument(
         "--ai",
         type=parse_ai,
@@ -133,31 +137,58 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def read_owner(args: argparse.Namespace) -> str:
-    """Return the name given with --name, or ask for it when a person is at the terminal."""
-    if args.name is not None:
-        return clean_name(args.name)
-    already_created = args.path is not None and (args.path.expanduser() / CONFIG_NAME).exists()
-    # An AI or a script cannot answer, and the files of an existing workspace would not change.
-    if already_created or not sys.stdin.isatty():
-        return ""
+def ask(question: str) -> str:
     try:
-        return clean_name(input(TEXT[args.lang]["ask_name"]))
+        return input(question)
     except EOFError:
         # On Windows, an empty input (NUL) also passes as a terminal.
         print()
         return ""
 
 
+def is_existing_hub(path: Path | None) -> bool:
+    return path is not None and (path.expanduser() / CONFIG_NAME).exists()
+
+
+def can_ask(path: Path | None) -> bool:
+    """An AI or a script cannot answer, and the files of an existing hub would not change."""
+    return sys.stdin.isatty() and not is_existing_hub(path)
+
+
+def read_lang(args: argparse.Namespace) -> str:
+    if args.lang:
+        return args.lang
+    if is_existing_hub(args.path):
+        # A second run without --lang must not add English files to a hub in Portuguese.
+        return load_config(args.path.expanduser()).lang
+    if not can_ask(args.path):
+        return DEFAULT_LANG
+    while True:
+        answer = ask(ASK_LANG).strip().lower()[:2] or DEFAULT_LANG
+        if answer in LANGUAGES:
+            return answer
+
+
+def read_owner(args: argparse.Namespace, lang: str) -> str:
+    if args.name is not None:
+        return clean_name(args.name)
+    return clean_name(ask(TEXT[lang]["ask_name"])) if can_ask(args.path) else ""
+
+
 def run_init(args: argparse.Namespace) -> int:
-    text = TEXT[args.lang]
-    owner = read_owner(args)
+    try:
+        lang = read_lang(args)
+    except ConfigError as error:
+        print(f"hub-os: {error}", file=sys.stderr)
+        return 1
+    text = TEXT[lang]
+    owner = read_owner(args, lang)
     if args.path is None and not owner:
         print(f"hub-os: {text['need_path']}", file=sys.stderr)
         return 1
     root = (args.path or Path(hub_name(owner))).expanduser().absolute()
     try:
-        result = create_workspace(root, Config(args.lang, args.ai, args.copilot_ide), owner)
+        result = create_workspace(root, Config(lang, args.ai, args.copilot_ide), owner)
     except (InitError, OSError) as error:
         print(f"hub-os: {error}", file=sys.stderr)
         return 1
